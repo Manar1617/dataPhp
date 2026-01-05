@@ -1,0 +1,29 @@
+<?php
+$conn = new mysqli("localhost", "root", "", "fahtima");
+
+
+
+
+if ($conn->connect_error) {
+  die("Connection failed: " . $conn->connect_error);
+}
+
+$name=$_PSOST['name']??'';
+$id=$_PSOST['id']??'';
+$email=$_PSOST['email']??'';
+
+
+
+
+
+$sql = "INSERT INTO Trainees (name, id, email)
+VALUES ('$name', '$id', '$email')";
+
+if ($conn->query($sql) === TRUE) {
+  echo "New record created successfully";
+} else {
+  echo "Error: " . $sql . "<br>" . $conn->error;
+}
+
+$conn->close();
+?>
